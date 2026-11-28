@@ -264,6 +264,24 @@ internal static class PruebasExpediente
     }
 
     [Prueba]
+    private static void Mci_PausarYReanudar_MantieneElRecursoAbierto()
+    {
+        byte[] mp3 = Mp3Silencio();
+        HiloSta.Ejecutar(() =>
+        {
+            using var reproductor = new ReproductorMci();
+            reproductor.Iniciar(mp3, ".mp3");
+            reproductor.Pausar();
+            Afirmar.Verdadero(reproductor.Pausado, "debe quedar pausado");
+            Afirmar.Falso(reproductor.Reproduciendo, "no debe seguir reproduciendo");
+            reproductor.Reanudar();
+            Afirmar.Falso(reproductor.Pausado, "ya no debe quedar pausado");
+            Afirmar.Verdadero(reproductor.Reproduciendo, "debe volver a reproducirse");
+            reproductor.Detener();
+        });
+    }
+
+    [Prueba]
     private static void Mci_DetenerSinHaberIniciado_NoHaceNada()
     {
         var reproductor = new ReproductorMci();

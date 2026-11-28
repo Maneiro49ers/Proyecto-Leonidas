@@ -49,6 +49,7 @@ internal sealed class PantallaExpediente : UserControl
 
     private readonly BotonNeon botonAnterior = Controles.Boton("<< Anterior");
     private readonly BotonNeon botonSiguiente = Controles.Boton("Siguiente >>");
+    private readonly BotonNeon botonMusica = Controles.Boton("Pausar música");
     private readonly Label etiquetaAudio = Controles.Etiqueta("", suave: true);
 
     private readonly ReproductorAudio reproductor = new();
@@ -62,6 +63,7 @@ internal sealed class PantallaExpediente : UserControl
         BackColor = Tema.Fondo;
         Padding = new Padding(14, 10, 14, 10);
         botonEnsamblar.Enabled = false;
+        botonMusica.Enabled = false;
         HabilitarNavegacion(false);
 
         var barraEnsamblar = Controles.Barra();
@@ -71,6 +73,7 @@ internal sealed class PantallaExpediente : UserControl
         var barraNavegacion = Controles.Barra();
         barraNavegacion.Controls.Add(botonAnterior);
         barraNavegacion.Controls.Add(botonSiguiente);
+        barraNavegacion.Controls.Add(botonMusica);
         barraNavegacion.Controls.Add(Controles.Etiqueta("(o flechas ← →)", suave: true));
         barraNavegacion.Controls.Add(etiquetaAudio);
 
@@ -97,6 +100,7 @@ internal sealed class PantallaExpediente : UserControl
         botonEnsamblar.Click += (_, _) => Ensamblar();
         botonAnterior.Click += (_, _) => Renderizar(carrusel?.Anterior());
         botonSiguiente.Click += (_, _) => Renderizar(carrusel?.Siguiente());
+        botonMusica.Click += (_, _) => AlternarMusica();
     }
 
     /// <summary>El shell entrega colaGuardado de la Fase 3. Borra cualquier expediente anterior.</summary>
@@ -126,6 +130,8 @@ internal sealed class PantallaExpediente : UserControl
     public void DetenerAudio()
     {
         reproductor.Detener();
+        botonMusica.Enabled = false;
+        botonMusica.Text = "Pausar música";
         etiquetaAudio.Text = "";
     }
 
@@ -146,7 +152,9 @@ internal sealed class PantallaExpediente : UserControl
     /// <summary>Se volvió a las fases: si ya hay un expediente ensamblado, su audio suena de nuevo.</summary>
     public void ReanudarAudio()
     {
-        if (carrusel != null && !reproductor.Reproduciendo) IniciarAudio(audioActual);
+        if (carrusel == null) return;
+        if (reproductor.Pausado) return;
+        if (!reproductor.Reproduciendo) IniciarAudio(audioActual);
     }
 
     /// <summary>Flechas ← → del teclado (las reenvía el formulario). Devuelve <c>true</c> si la usó.</summary>
@@ -216,12 +224,16 @@ internal sealed class PantallaExpediente : UserControl
     {
         if (audioBase64.Length == 0)
         {
+            botonMusica.Enabled = false;
+            botonMusica.Text = "Pausar música";
             etiquetaAudio.ForeColor = Tema.TextoSuave;
             etiquetaAudio.Text = "Sin audio en el expediente.";
             return;
         }
         if (OpcionesApp.SinAudio)
         {
+            botonMusica.Enabled = false;
+            botonMusica.Text = "Pausar música";
             etiquetaAudio.ForeColor = Tema.TextoSuave;
             etiquetaAudio.Text = "Audio desactivado (modo sin audio).";
             return;
@@ -229,8 +241,36 @@ internal sealed class PantallaExpediente : UserControl
         try
         {
             reproductor.Iniciar(audioBase64);
+            botonMusica.Enabled = true;
+            botonMusica.Text = "Pausar música";
             etiquetaAudio.ForeColor = Tema.Exito;
             etiquetaAudio.Text = "♪ Reproduciendo audio de fondo en bucle...";
+        }
+        catch (FormatException e)
+        {
+            etiquetaAudio.ForeColor = Tema.Peligro;
+            etiquetaAudio.Text = "Audio no reproducible: " + e.Message;
+        }
+    }
+
+    private void AlternarMusica()
+    {
+        try
+        {
+            if (reproductor.Pausado)
+            {
+                reproductor.Reanudar();
+                botonMusica.Text = "Pausar música";
+                etiquetaAudio.ForeColor = Tema.Exito;
+                etiquetaAudio.Text = "♪ Reproduciendo audio de fondo en bucle...";
+            }
+            else if (reproductor.Reproduciendo)
+            {
+                reproductor.Pausar();
+                botonMusica.Text = "Reanudar música";
+                etiquetaAudio.ForeColor = Tema.TextoSuave;
+                etiquetaAudio.Text = "♪ Audio pausado.";
+            }
         }
         catch (FormatException e)
         {
