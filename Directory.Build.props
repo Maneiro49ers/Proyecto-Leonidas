@@ -1,0 +1,11 @@
+<Project>
+  <!-- Configuración común a todos los proyectos de la solución. -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <!-- Apagado a propósito: los usings implícitos agregan System.Collections.Generic y System.Linq,
+         prohibidos por la especificación (sección 2, restricción 2). -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>$(MSBuildProjectName)</RootNamespace>
+  </PropertyGroup>
+</Project>

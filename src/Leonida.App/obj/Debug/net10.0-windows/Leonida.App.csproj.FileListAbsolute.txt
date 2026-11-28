@@ -1,0 +1,49 @@
+C:\Users\MANEIRO\Documents\GitHub\Proyecto Leonida\src\Leonida.App\bin\Debug\net10.0-windows\Leonida.exe
+C:\Users\MANEIRO\Documents\GitHub\Proyecto Leonida\src\Leonida.App\bin\Debug\net10.0-windows\Leonida.deps.json
+C:\Users\MANEIRO\Documents\GitHub\Proyecto Leonida\src\Leonida.App\bin\Debug\net10.0-windows\Leonida.runtimeconfig.json
+C:\Users\MANEIRO\Documents\GitHub\Proyecto Leonida\src\Leonida.App\bin\Debug\net10.0-windows\Leonida.dll
+C:\Users\MANEIRO\Documents\GitHub\Proyecto Leonida\src\Leonida.App\bin\Debug\net10.0-windows\Leonida.pdb
+C:\Users\MANEIRO\Documents\GitHub\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.App.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\MANEIRO\Documents\GitHub\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.App.AssemblyInfoInputs.cache
+C:\Users\MANEIRO\Documents\GitHub\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.App.AssemblyInfo.cs
+C:\Users\MANEIRO\Documents\GitHub\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.App.csproj.CoreCompileInputs.cache
+C:\Users\MANEIRO\Documents\GitHub\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.dll
+C:\Users\MANEIRO\Documents\GitHub\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\refint\Leonida.dll
+C:\Users\MANEIRO\Documents\GitHub\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.pdb
+C:\Users\MANEIRO\Documents\GitHub\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.App.genruntimeconfig.cache
+C:\Users\MANEIRO\Documents\GitHub\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\ref\Leonida.dll
+C:\Users\MANEIRO\AppData\Local\Temp\claude\20aafdab3846e151\5d17895a-d19e-4d35-8426-71f97becbc0f\scratchpad\salida\Leonida.exe
+C:\Users\MANEIRO\AppData\Local\Temp\claude\20aafdab3846e151\5d17895a-d19e-4d35-8426-71f97becbc0f\scratchpad\salida\Leonida.deps.json
+C:\Users\MANEIRO\AppData\Local\Temp\claude\20aafdab3846e151\5d17895a-d19e-4d35-8426-71f97becbc0f\scratchpad\salida\Leonida.runtimeconfig.json
+C:\Users\MANEIRO\AppData\Local\Temp\claude\20aafdab3846e151\5d17895a-d19e-4d35-8426-71f97becbc0f\scratchpad\salida\Leonida.dll
+C:\Users\MANEIRO\AppData\Local\Temp\claude\20aafdab3846e151\5d17895a-d19e-4d35-8426-71f97becbc0f\scratchpad\salida\Leonida.pdb
+C:\Users\MANEIRO\Desktop\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.App.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\MANEIRO\Desktop\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.App.AssemblyInfoInputs.cache
+C:\Users\MANEIRO\Desktop\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.App.AssemblyInfo.cs
+C:\Users\MANEIRO\Desktop\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.App.csproj.CoreCompileInputs.cache
+C:\Users\MANEIRO\Desktop\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.App.sourcelink.json
+C:\Users\MANEIRO\Desktop\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.dll
+C:\Users\MANEIRO\Desktop\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\refint\Leonida.dll
+C:\Users\MANEIRO\Desktop\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.pdb
+C:\Users\MANEIRO\Desktop\Proyecto Leonida\src\Leonida.App\bin\Debug\net10.0-windows\Leonida.exe
+C:\Users\MANEIRO\Desktop\Proyecto Leonida\src\Leonida.App\bin\Debug\net10.0-windows\Leonida.deps.json
+C:\Users\MANEIRO\Desktop\Proyecto Leonida\src\Leonida.App\bin\Debug\net10.0-windows\Leonida.runtimeconfig.json
+C:\Users\MANEIRO\Desktop\Proyecto Leonida\src\Leonida.App\bin\Debug\net10.0-windows\Leonida.dll
+C:\Users\MANEIRO\Desktop\Proyecto Leonida\src\Leonida.App\bin\Debug\net10.0-windows\Leonida.pdb
+C:\Users\MANEIRO\Desktop\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.App.genruntimeconfig.cache
+C:\Users\MANEIRO\Desktop\Proyecto Leonida\src\Leonida.App\obj\Debug\net10.0-windows\ref\Leonida.dll
+C:\Users\MANEIRO\Documents\GitHub\Proyecto-Leonidas\src\Leonida.App\bin\Debug\net10.0-windows\Leonida.exe
+C:\Users\MANEIRO\Documents\GitHub\Proyecto-Leonidas\src\Leonida.App\bin\Debug\net10.0-windows\Leonida.deps.json
+C:\Users\MANEIRO\Documents\GitHub\Proyecto-Leonidas\src\Leonida.App\bin\Debug\net10.0-windows\Leonida.runtimeconfig.json
+C:\Users\MANEIRO\Documents\GitHub\Proyecto-Leonidas\src\Leonida.App\bin\Debug\net10.0-windows\Leonida.dll
+C:\Users\MANEIRO\Documents\GitHub\Proyecto-Leonidas\src\Leonida.App\bin\Debug\net10.0-windows\Leonida.pdb
+C:\Users\MANEIRO\Documents\GitHub\Proyecto-Leonidas\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.App.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\MANEIRO\Documents\GitHub\Proyecto-Leonidas\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.App.AssemblyInfoInputs.cache
+C:\Users\MANEIRO\Documents\GitHub\Proyecto-Leonidas\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.App.AssemblyInfo.cs
+C:\Users\MANEIRO\Documents\GitHub\Proyecto-Leonidas\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.App.csproj.CoreCompileInputs.cache
+C:\Users\MANEIRO\Documents\GitHub\Proyecto-Leonidas\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.App.sourcelink.json
+C:\Users\MANEIRO\Documents\GitHub\Proyecto-Leonidas\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.dll
+C:\Users\MANEIRO\Documents\GitHub\Proyecto-Leonidas\src\Leonida.App\obj\Debug\net10.0-windows\refint\Leonida.dll
+C:\Users\MANEIRO\Documents\GitHub\Proyecto-Leonidas\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.pdb
+C:\Users\MANEIRO\Documents\GitHub\Proyecto-Leonidas\src\Leonida.App\obj\Debug\net10.0-windows\Leonida.App.genruntimeconfig.cache
+C:\Users\MANEIRO\Documents\GitHub\Proyecto-Leonidas\src\Leonida.App\obj\Debug\net10.0-windows\ref\Leonida.dll

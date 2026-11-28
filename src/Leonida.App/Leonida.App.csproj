@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Ciberinteligencia 2026 — Proyecto 1, Estructuras de Datos III.
+       Nullable, ImplicitUsings (apagado) y el chequeo de restricciones vienen de Directory.Build.props/.targets. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>Leonida</AssemblyName>
+  </PropertyGroup>
+
+  <!-- Las pruebas acceden a los servicios internos de cada módulo. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Leonida.Pruebas" />
+  </ItemGroup>
+
+</Project>

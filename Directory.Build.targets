@@ -1,0 +1,7 @@
+<Project>
+  <!-- Falla el build si algún .cs usa colecciones del framework, LINQ o si un proyecto trae paquetes NuGet.
+       Ver scripts/verificar-restricciones.ps1. Se salta con: dotnet build -p:SaltarVerificacion=true -->
+  <Target Name="VerificarRestricciones" BeforeTargets="CoreCompile" Condition="'$(SaltarVerificacion)' != 'true'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)scripts\verificar-restricciones.ps1&quot; -Ruta &quot;$(MSBuildProjectDirectory)&quot;" />
+  </Target>
+</Project>

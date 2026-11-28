@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/pruebas/">
+    <Project Path="pruebas/Leonida.Pruebas/Leonida.Pruebas.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Leonida.App/Leonida.App.csproj" />
+  </Folder>
+</Solution>

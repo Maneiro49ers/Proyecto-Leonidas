@@ -1,0 +1,52 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Leonida.Pruebas/1.0.0": {
+        "dependencies": {
+          "Leonida": "1.0.0",
+          "Leonida.Reference": "1.0.0.0"
+        },
+        "runtime": {
+          "Leonida.Pruebas.dll": {}
+        }
+      },
+      "Leonida/1.0.0": {
+        "runtime": {
+          "Leonida.dll": {
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      },
+      "Leonida.Reference/1.0.0.0": {
+        "runtime": {
+          "Leonida.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Leonida.Pruebas/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Leonida/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Leonida.Reference/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
