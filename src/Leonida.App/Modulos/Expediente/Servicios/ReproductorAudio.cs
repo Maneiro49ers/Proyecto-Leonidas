@@ -13,6 +13,7 @@ internal sealed class ReproductorAudio : IDisposable
     private readonly ReproductorMci mci = new();
 
     public bool Reproduciendo => mci.Reproduciendo;
+    public bool Pausado => mci.Pausado;
 
     /// <summary>Detiene lo que esté sonando y empieza a reproducir <paramref name="audioBase64"/> en bucle.</summary>
     /// <exception cref="FormatException">Si no es Base64, no es MP3 ni WAV, o Windows no lo puede reproducir.</exception>
@@ -20,6 +21,18 @@ internal sealed class ReproductorAudio : IDisposable
     {
         byte[] datos = Decodificar(audioBase64, out string extension);
         mci.Iniciar(datos, extension);
+    }
+
+    /// <summary>Suspende la música sin cerrar el archivo temporal.</summary>
+    public void Pausar()
+    {
+        mci.Pausar();
+    }
+
+    /// <summary>Reanuda la música desde el punto en que quedó suspendida.</summary>
+    public void Reanudar()
+    {
+        mci.Reanudar();
     }
 
     /// <summary>Detiene el bucle y libera el audio. Se puede llamar aunque no suene nada.</summary>
