@@ -19,19 +19,9 @@ dotnet build Leonida.slnx
 dotnet run --project src/Leonida.App
 ```
 
-```powershell
-dotnet run --project pruebas/Leonida.Pruebas
-```
-
 El archivo de entrada va en [`datos/`](./datos/) (`transmisiones.txt`).
 
 La portada tiene música de fondo (generada por código); se silencia con el botón «Música».
-
-Para ver todas las pantallas como imágenes, sin abrir la ventana ni usar audio:
-
-```powershell
-dotnet run --project pruebas/Leonida.Pruebas -- --capturas capturas
-```
 
 ## Documentación
 

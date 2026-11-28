@@ -9,9 +9,4 @@
     <AssemblyName>Leonida</AssemblyName>
   </PropertyGroup>
 
-  <!-- Las pruebas acceden a los servicios internos de cada módulo. -->
-  <ItemGroup>
-    <InternalsVisibleTo Include="Leonida.Pruebas" />
-  </ItemGroup>
-
 </Project>

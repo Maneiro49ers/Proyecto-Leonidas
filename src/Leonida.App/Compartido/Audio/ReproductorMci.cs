@@ -83,37 +83,6 @@ internal sealed class ReproductorMci : IDisposable
         Detener();
     }
 
-    /// <summary>
-    /// Abre el audio, pregunta su duración y lo cierra <b>sin reproducirlo</b>. Sirve para comprobar que
-    /// Windows entiende el archivo (p. ej. en las pruebas automáticas, sin hacer ruido).
-    /// </summary>
-    /// <returns>Duración en milisegundos.</returns>
-    /// <exception cref="FormatException">Si Windows no puede abrir el audio.</exception>
-    public static int DuracionMs(byte[] datos, string extension)
-    {
-        const string alias = "leonida_prueba";
-        string ruta = EscribirTemporal(datos, extension, "audio_prueba");
-        try
-        {
-            Ejecutar($"open \"{ruta}\" type mpegvideo alias {alias}");
-            try
-            {
-                var respuesta = new StringBuilder(64);
-                int error = mciSendString($"status {alias} length", respuesta, respuesta.Capacity, IntPtr.Zero);
-                if (error != 0) throw new FormatException(TextoDeError(error));
-                return int.TryParse(respuesta.ToString(), out int milisegundos) ? milisegundos : 0;
-            }
-            finally
-            {
-                mciSendString($"close {alias}", null, 0, IntPtr.Zero);
-            }
-        }
-        finally
-        {
-            BorrarSilencioso(ruta);
-        }
-    }
-
     private static void Ejecutar(string comando)
     {
         int error = mciSendString(comando, null, 0, IntPtr.Zero);

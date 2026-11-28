@@ -12,7 +12,6 @@ La especificación funcional completa está en [`docs/especificacion-proyecto1-c
 | Colecciones | **Prohibido** `System.Collections.*` y LINQ: solo los TDA de `Compartido/Estructuras` |
 | Dependencias | **Sin NuGet**: solo `System`, `System.IO`, `System.Text`, `System.Drawing`, `System.Windows.Forms`, `System.Media` y `winmm.dll` (librería nativa de Windows, vía P/Invoke, para el MP3 del carrusel) |
 | Usings implícitos | Apagados en `Directory.Build.props` (traerían `System.Collections.Generic` y `System.Linq`) |
-| Pruebas | Consola propia en `pruebas/Leonida.Pruebas` (sin xUnit/NUnit, que son NuGet) |
 
 El build **falla** si se rompe una restricción: `Directory.Build.targets` ejecuta
 [`scripts/verificar-restricciones.ps1`](./scripts/verificar-restricciones.ps1) antes de compilar cada proyecto.
@@ -50,8 +49,7 @@ Proyecto Leonida/
 │       ├── UI/                        # Tema («atardecer neón»), BotonNeon, ListaHud, TarjetaHud,
 │       │                              #   BarraPestanas, Controles (fábrica), Pintura, TemaOscuro
 │       ├── Audio/                     # ReproductorMci (MP3/WAV con winmm, carrusel) y ReproductorBucle (WAV con SoundPlayer, portada)
-│       └── Utils/                     # Truncado de vista previa, Base64
-└── pruebas/Leonida.Pruebas/           # Corredor propio; refleja la estructura de src/
+│   └── Utils/                     # Truncado de vista previa, Base64
 ```
 
 ## Anatomía de un módulo
@@ -59,7 +57,7 @@ Proyecto Leonida/
 ```
 Modulos/Recepcion/
 ├── Componentes/   # UserControl de la pantalla (solo UI: botones, listas, MessageBox)
-├── Servicios/     # Lógica de la fase, sin Windows Forms → se prueba desde consola
+├── Servicios/     # Lógica de la fase, sin Windows Forms
 ├── Modelos/       # Tipos que solo usa este módulo
 └── README.md      # Puntero: qué fase, qué expone, notas que muerden (≤ 25 líneas)
 ```

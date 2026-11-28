@@ -38,15 +38,13 @@ Spec oficial: https://diegotineo.github.io/P1D3/ (manda). Copia local más antig
 
 | Pieza | Estado |
 |-------|--------|
-| Entorno, solución, chequeo de restricciones, corredor de pruebas | ✅ |
+| Entorno, solución y chequeo de restricciones | ✅ |
 | Shell + Portada | ✅ (faltan los datos reales del equipo) |
-| TDA (`Compartido/Estructuras`) | ✅ con pruebas (`pruebas/.../Compartido/Estructuras`) |
+| TDA (`Compartido/Estructuras`) | ✅ |
 | `Registro`, `Operaciones` (`Compartido/Dominio`) | ✅ |
-| Fases 1–2 (Recepcion) | ✅ con pruebas; el shell pasa los 3 canales a Despacho |
-| Fases 3–4 (Despacho) | ✅ con pruebas; el shell pasa colaGuardado a Expediente |
-| Fases 5–6 (Expediente) | ✅ con pruebas; teclado ← → y audio detenido en `FormClosing` |
-| Interfaz «atardecer neón» (portada ilustrada, música sintetizada, controles propios) | ✅ capturas: `-- --capturas` |
+| Fases 1–2 (Recepcion) | ✅ el shell pasa los 3 canales a Despacho |
+| Fases 3–4 (Despacho) | ✅ el shell pasa colaGuardado a Expediente |
+| Fases 5–6 (Expediente) | ✅ teclado ← → y audio detenido en `FormClosing` |
+| Interfaz «atardecer neón» (portada ilustrada, música sintetizada, controles propios) | ✅ |
 | Datos reales del equipo en la Portada | ⏳ pendiente |
-| Prueba con el `transmisiones.txt` oficial | ✅ `datos/transmisiones.txt`: 19 páginas en orden 1–19, MP3 de 225 s; `pruebas/.../Integracion/PruebasArchivoOficial.cs` |
-
-Pruebas que cruzan módulos (flujo completo con el archivo de ejemplo): `pruebas/Leonida.Pruebas/Integracion/`.
+| Archivo `transmisiones.txt` oficial | ✅ `datos/transmisiones.txt`: 19 páginas en orden 1–19, MP3 de 225 s |
