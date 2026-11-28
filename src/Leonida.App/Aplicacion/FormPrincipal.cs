@@ -26,7 +26,6 @@ internal sealed class FormPrincipal : Form
     private Panel? shell;          // panel de fases: se arma una vez y se conserva al volver a la portada
     private bool enFases;
 
-    // Accesibles para las capturas automáticas de pantalla (pruebas/Leonida.Pruebas).
     internal PantallaRecepcion? Recepcion { get; private set; }
     internal PantallaDespacho? Despacho { get; private set; }
     internal PantallaExpediente? Expediente { get; private set; }

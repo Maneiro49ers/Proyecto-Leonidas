@@ -33,28 +33,21 @@ No leas: `bin/`, `obj/`, ni módulos vecinos (no se importan entre sí).
 | Necesidad | Cómo se hace aquí |
 |-----------|-------------------|
 | Guardar datos en memoria | `Bicola<T>`, `PilaConBicola<T>`, `ColaConBicola<T>` de `Compartido/Estructuras`; arreglos `T[]` solo para pasar datos a la GUI |
-| Lógica de una fase | Clase en `Modulos/<X>/Servicios/`, sin `System.Windows.Forms`, para probarla desde consola |
+| Lógica de una fase | Clase en `Modulos/<X>/Servicios/`, sin `System.Windows.Forms` |
 | Pantalla de una fase | `UserControl` en `Modulos/<X>/Componentes/`; solo llama al servicio y muestra |
 | Datos entre fases | Los pasa `Aplicacion/FormPrincipal`; un módulo nunca llama a otro |
 | Confirmaciones | `MessageBox.Show(..., MessageBoxButtons.YesNo)` en la pantalla, nunca en el servicio |
 | Colores y fuentes | `Compartido/UI/Tema` («atardecer neón»: rosa, naranja, amarillo, cian, morado sobre violeta oscuro; Impact para titulares y Bahnschrift para texto, ambas ya instaladas en Windows). Nunca un `Color.FromArgb` ni un `new Font` suelto en una pantalla |
 | Botones, listas y tarjetas | `Controles.Boton / Lista / ListaConTitulo` de `Compartido/UI` (devuelven `BotonNeon`, `ListaHud`, `TarjetaHud`); no usar `Button` ni `ListBox` a pelo. Una lista se llena con `Rellenar(string[])`, no con `Items.Add` |
-| Audio en bucle | Expediente (el audio del archivo es **MP3**): `ReproductorMci` de `Compartido/Audio` (`winmm.dll`, como la guía oficial). Música de la portada (WAV propio): `ReproductorBucle` (`SoundPlayer`). Siempre `Detener()` al salir. `OpcionesApp.SinAudio` lo apaga (capturas y pruebas). MCI solo funciona en un hilo STA: en las pruebas usar `HiloSta` |
-| Pruebas | Método estático `[Prueba]` en `pruebas/Leonida.Pruebas/<misma ruta que src>`; `Afirmar.Igual/Verdadero/Lanza` |
-| Ver la interfaz | `dotnet run --project pruebas/Leonida.Pruebas -- --capturas <carpeta>`: genera PNG de las pantallas con la ventana fuera de la vista, sin audio y sin enviar teclas ni clics |
-
-Cada TDA y cada servicio lleva pruebas del **caso correcto** y de los **bordes** (estructura vacía,
-un solo elemento, canal que se vacía antes, `INVERTIR` con `colaGuardado` vacía…).
+| Audio en bucle | Expediente (el audio del archivo es **MP3**): `ReproductorMci` de `Compartido/Audio` (`winmm.dll`, como la guía oficial). Música de la portada (WAV propio): `ReproductorBucle` (`SoundPlayer`). Siempre `Detener()` al salir. |
 
 ## Antes de dar por terminada una tarea
 
 ```powershell
 dotnet build Leonida.slnx
-dotnet run --project pruebas/Leonida.Pruebas
 dotnet run --project src/Leonida.App
 ```
 
 1. Build sin errores (incluye el chequeo de restricciones).
-2. Todas las pruebas pasan.
-3. Si cambió la UI: generar las capturas (`-- --capturas`) y mirarlas, o abrir la app y recorrer la fase a mano.
-4. Actualizar el **Estado** en `MAP.md` y el `README.md` del módulo si cambió lo que expone.
+2. Si cambió la UI: abrir la app y recorrer la fase a mano.
+3. Actualizar el **Estado** en `MAP.md` y el `README.md` del módulo si cambió lo que expone.

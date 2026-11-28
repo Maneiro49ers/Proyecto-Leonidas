@@ -1,0 +1,12 @@
+# Compilacion
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+
+# Capturas locales
+capturas/
+capturas-*/

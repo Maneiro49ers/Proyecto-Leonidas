@@ -133,7 +133,7 @@ internal sealed class PantallaDespacho : UserControl
 
     /// <summary>
     /// Fase 4 ya confirmada por el usuario: llama a <c>Destroyer</c>, que vacía colaEliminados, y muestra el
-    /// reporte en pantalla. Devuelve el reporte. Solo se llama tras el «Sí» (o desde las capturas automáticas).
+    /// reporte en pantalla. Devuelve el reporte. Solo se llama tras el «Sí».
     /// </summary>
     internal string DestruirConfirmado()
     {
