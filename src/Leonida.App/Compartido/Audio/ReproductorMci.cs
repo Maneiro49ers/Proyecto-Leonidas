@@ -15,6 +15,7 @@ internal sealed class ReproductorMci : IDisposable
     private const string Alias = "leonida_bgm";
 
     private bool abierto;
+    private bool pausado;
     private string? archivoTemporal;
 
     [DllImport("winmm.dll", CharSet = CharSet.Unicode)]
@@ -23,7 +24,8 @@ internal sealed class ReproductorMci : IDisposable
     [DllImport("winmm.dll", CharSet = CharSet.Unicode)]
     private static extern bool mciGetErrorString(int error, StringBuilder texto, int tamañoTexto);
 
-    public bool Reproduciendo => abierto;
+    public bool Reproduciendo => abierto && !pausado;
+    public bool Pausado => abierto && pausado;
 
     /// <summary>Detiene lo que suene y reproduce <paramref name="datos"/> en bucle.</summary>
     /// <param name="datos">Bytes de un MP3 o un WAV.</param>
@@ -37,6 +39,7 @@ internal sealed class ReproductorMci : IDisposable
         {
             Ejecutar($"open \"{archivoTemporal}\" type mpegvideo alias {Alias}");
             abierto = true;
+            pausado = false;
             Ejecutar($"play {Alias} repeat");
         }
         catch (FormatException)
@@ -44,6 +47,22 @@ internal sealed class ReproductorMci : IDisposable
             Detener();
             throw;
         }
+    }
+
+    /// <summary>Suspende la reproducción sin cerrar el dispositivo ni perder la posición.</summary>
+    public void Pausar()
+    {
+        if (!abierto || pausado) return;
+        Ejecutar($"pause {Alias}");
+        pausado = true;
+    }
+
+    /// <summary>Reanuda una reproducción suspendida desde su posición actual.</summary>
+    public void Reanudar()
+    {
+        if (!abierto || !pausado) return;
+        Ejecutar($"resume {Alias}");
+        pausado = false;
     }
 
     /// <summary>Cierra el audio y borra el archivo temporal. Se puede llamar aunque no suene nada.</summary>
@@ -54,6 +73,7 @@ internal sealed class ReproductorMci : IDisposable
             mciSendString($"close {Alias}", null, 0, IntPtr.Zero);
             abierto = false;
         }
+        pausado = false;
         BorrarSilencioso(archivoTemporal);
         archivoTemporal = null;
     }
